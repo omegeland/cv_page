@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction B: Midnight</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{--bg:#0b1020;--surface:#131a2e;--border:#243049;--text:#e4e8f5;--muted:#9aa6c4;--accent:#8b9cff;--on-accent:#0b1020;--glow:rgba(139,156,255,.18);--r:14px;
+ --head:"Space Grotesk",system-ui,sans-serif;--sans:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+[data-theme=light]{--bg:#f6f7fc;--surface:#fff;--border:#dde1f0;--text:#141a33;--muted:#4b5578;--accent:#4350d4;--on-accent:#fff;--glow:rgba(67,80,212,.10)}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(900px 500px at 50% -120px,var(--glow),transparent),var(--bg);color:var(--text);font:16px/1.65 var(--sans)}
+a{color:inherit}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:12px;z-index:2;margin:12px auto 0;max-width:960px;padding:0 24px}
+header .bar{display:flex;gap:20px;align-items:center;height:56px;padding:0 20px;background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:999px}
+.logo{font:600 17px var(--head);text-decoration:none;margin-right:auto}.logo i{color:var(--accent);font-style:normal}
+nav{display:flex;gap:22px;font-size:14px}nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--text)}
+button{font:500 13px var(--sans);background:none;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 12px;cursor:pointer}button:hover{color:var(--text)}
+.hero{text-align:center;padding:112px 0 88px}
+.eyebrow{display:inline-block;font:13px var(--mono);color:var(--accent);border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 14px}
+h1{font:700 clamp(2.6rem,7vw,4.6rem)/1.05 var(--head);letter-spacing:-.03em;margin:24px 0 16px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),#7fe0d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=light] h1 em{background:linear-gradient(90deg,var(--accent),#0d7f72);-webkit-background-clip:text;background-clip:text}
+.lead{max-width:54ch;margin:0 auto;color:var(--muted);font-size:1.15rem}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.btn{font:600 15px var(--sans);padding:12px 24px;border-radius:999px;text-decoration:none;border:1px solid var(--border);background:var(--surface)}
+.btn.p{background:var(--accent);color:var(--on-accent);border-color:var(--accent);box-shadow:0 8px 28px var(--glow)}
+section{padding:56px 0}h2{font:600 1.9rem var(--head);letter-spacing:-.02em;margin-bottom:28px}
+.grid{display:grid;gap:16px}
+.row{display:grid;grid-template-columns:160px 1fr;gap:24px;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r)}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:6px}}
+.row time{font:13px var(--mono);color:var(--muted);padding-top:4px}
+h3{font:600 1.15rem var(--head)}.org{color:var(--accent);font-size:14px}
+.row ul{margin:10px 0 0;padding-left:18px;color:var(--muted)}
+.card{display:block;text-decoration:none;max-width:440px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px var(--glow)}
+.cover{height:150px;background:linear-gradient(135deg,var(--glow),transparent),repeating-linear-gradient(45deg,var(--border) 0 1px,transparent 1px 14px)}
+.card .b{padding:22px}.card p{color:var(--muted);margin:6px 0 14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{font:12px var(--mono);background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:2px 10px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style></head>
+<body>
+<header><div class="bar"><a class="logo" href="#">Fornavn<i>.</i></a>
+<nav aria-label="Main"><a href="#exp">Experience</a><a href="#proj">Projects</a><a href="#">Skills</a></nav>
+<button aria-label="Language">NO · EN</button><button id="t" aria-label="Toggle theme">Theme</button></div></header>
+<main class="wrap">
+<div class="hero"><span class="eyebrow">Open to new roles</span>
+<h1>Fornavn Etternavn,<br><em>software developer</em></h1>
+<p class="lead">Placeholder profile text: builds reliable web and desktop tools, cares about clean interfaces and readable code.</p>
+<div class="cta"><a class="btn p" href="#">Download CV</a><a class="btn" href="#">GitHub</a><a class="btn" href="#">LinkedIn</a></div></div>
+<section id="exp"><h2>Experience</h2><div class="grid">
+<div class="row"><time>2024-06 – present</time><div><h3>Software Developer</h3><div class="org">Company AB</div><ul><li>Placeholder bullet describing an outcome.</li><li>Another placeholder bullet.</li></ul></div></div>
+<div class="row"><time>2022-08 – 2024-05</time><div><h3>Junior Developer</h3><div class="org">Another Org</div><ul><li>Placeholder bullet describing an outcome.</li></ul></div></div></div></section>
+<section id="proj"><h2>Projects</h2><a class="card" href="#"><div class="cover"></div><div class="b"><h3>Project name</h3><p>One-sentence summary of what the project does and why it matters.</p><div class="tags"><span>TypeScript</span><span>React</span><span>Node</span></div></div></a></section>
+</main>
+<script>const r=document.documentElement;document.getElementById('t').onclick=()=>r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'</script>
+</body></html>
