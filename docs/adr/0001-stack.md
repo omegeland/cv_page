@@ -12,7 +12,7 @@ placeholder until the app shell task.
 - Next.js and eslint-config-next 16.5.3, React and React DOM 19.3.1
 - TypeScript 6.0.3, @types/node 24.19.5, @types/react 19.3.4,
   @types/react-dom 19.3.0
-- Tailwind CSS and @tailwindcss/postcss 4.3.5, PostCSS 8.5.23
+- Tailwind CSS and @tailwindcss/postcss 4.3.5
 - ESLint 9.39.5, eslint-plugin-jsx-a11y 6.10.2, Prettier 3.10.3,
   Vitest 5.1.2
 
