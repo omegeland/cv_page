@@ -1,7 +1,7 @@
 # T04: Content model, i18n, site config
 
 **Depends on:** T01
-**Owns:** `src/lib/content/`, `src/lib/i18n/`, `src/site.config.ts`, `content/` (schemas' stub files only), `scripts/validate-content.ts`, `docs/content-guide.md`, `docs/adr/0002-i18n.md`
+**Owns:** `src/app/page.tsx` and `src/app/layout.tsx` (root redirect and its layout), `src/lib/content/`, `src/lib/i18n/`, `src/site.config.ts`, `content/` (schemas' stub files only), `scripts/validate-content.ts`, `docs/content-guide.md`, `docs/adr/0002-i18n.md`
 **Do not touch:** components, styling
 
 ## Goal
