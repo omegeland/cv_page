@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "about": "About",
+    "experience": "Experience",
+    "education": "Education",
+    "skills": "Skills",
+    "languages": "Languages",
+    "projects": "Projects",
+    "volunteering": "Volunteering",
+    "contact": "Contact"
+  },
+  "navigation": "Main navigation",
+  "skipToContent": "Skip to content",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "switchLanguage": "Switch to Norwegian",
+  "useDarkTheme": "Use dark theme",
+  "useLightTheme": "Use light theme",
+  "present": "present",
+  "downloadCv": "Download CV",
+  "viewProjects": "View projects",
+  "allProjects": "All projects",
+  "role": "Role",
+  "repository": "Source code",
+  "liveSite": "Live site",
+  "demo": "Demo",
+  "newTabLabel": "Opens in a new tab",
+  "notFoundTitle": "Page not found",
+  "backHome": "Back to the home page"
+}

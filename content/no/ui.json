@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "about": "Om meg",
+    "experience": "Erfaring",
+    "education": "Utdanning",
+    "skills": "Ferdigheter",
+    "languages": "Språk",
+    "projects": "Prosjekter",
+    "volunteering": "Frivillig arbeid",
+    "contact": "Kontakt"
+  },
+  "navigation": "Hovedmeny",
+  "skipToContent": "Hopp til innholdet",
+  "openMenu": "Åpne meny",
+  "closeMenu": "Lukk meny",
+  "switchLanguage": "Bytt til engelsk",
+  "useDarkTheme": "Bruk mørkt tema",
+  "useLightTheme": "Bruk lyst tema",
+  "present": "nå",
+  "downloadCv": "Last ned CV",
+  "viewProjects": "Se prosjekter",
+  "allProjects": "Alle prosjekter",
+  "role": "Rolle",
+  "repository": "Kildekode",
+  "liveSite": "Nettsted",
+  "demo": "Demo",
+  "newTabLabel": "Åpnes i en ny fane",
+  "notFoundTitle": "Fant ikke siden",
+  "backHome": "Tilbake til forsiden"
+}

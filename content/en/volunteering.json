@@ -1,0 +1,9 @@
+[
+  {
+    "organisation": "Example organisation",
+    "role": "Sample volunteer role",
+    "start": "2024",
+    "end": "2025",
+    "bullets": ["Example responsibility."]
+  }
+]
