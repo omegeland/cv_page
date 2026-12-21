@@ -1,1 +1,144 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens (docs/design/tokens.md). Frozen: change them only in a
+ * dedicated PR. This is the only file that may contain raw colour values.
+ * Dark is the default; <html data-theme="light"> selects light.
+ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --surface: #131a2e;
+  --border: #243049;
+  --text: #e4e8f5;
+  --muted: #9aa6c4;
+  --accent: #8b9cff;
+  --on-accent: #0b1020;
+  --glow: rgba(139, 156, 255, 0.18);
+  --accent-2: #7fe0d0;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7fc;
+  --surface: #ffffff;
+  --border: #dde1f0;
+  --text: #141a33;
+  --muted: #4b5578;
+  --accent: #4350d4;
+  --on-accent: #ffffff;
+  --glow: rgba(67, 80, 212, 0.1);
+  --accent-2: #0d7f72;
+}
+
+:root {
+  --focus-ring: 2px solid var(--accent);
+  --focus-offset: 3px;
+}
+
+@theme inline {
+  /* Drop Tailwind's palette and grey shadows so only tokens are available. */
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-2: var(--accent-2);
+  --color-glow: var(--glow);
+
+  --shadow-*: initial;
+  --shadow-button: 0 8px 28px var(--glow);
+  --shadow-card-hover: 0 18px 40px var(--glow);
+
+  /* The --font-* sources are set by src/styles/fonts.ts. */
+  --font-head:
+    var(--font-space-grotesk, "Space Grotesk"), system-ui, sans-serif;
+  --font-sans: var(--font-inter, "Inter"), system-ui, sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono, "JetBrains Mono"), ui-monospace, monospace;
+}
+
+@theme {
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.15rem;
+  --text-lg--line-height: 1.5;
+  --text-2xl: 1.9rem;
+  --text-2xl--line-height: 1.2;
+  --text-2xl--letter-spacing: -0.02em;
+  --text-hero: clamp(2.6rem, 7vw, 4.6rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.03em;
+
+  --spacing: 0.25rem;
+  --container-content: 960px;
+
+  --radius-sm: 6px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 200ms;
+  --transition-duration-enter: 400ms;
+  --default-transition-duration: 150ms;
+
+  /* Hero entrance only, once. */
+  --animate-enter: enter var(--transition-duration-enter) ease-out both;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+}
+
+@layer base {
+  html {
+    min-height: 100%;
+    background:
+      radial-gradient(900px 500px at 50% -120px, var(--glow), transparent)
+        no-repeat,
+      var(--bg);
+    color: var(--text);
+    line-height: var(--text-base--line-height);
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* One hero phrase at 36px or larger, never body or small text. */
+@utility text-gradient {
+  background-image: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fallback for a project without a cover image. */
+@utility bg-cover-placeholder {
+  background-image:
+    linear-gradient(135deg, var(--glow), transparent),
+    repeating-linear-gradient(45deg, var(--border) 0 1px, transparent 1px 14px);
+}
