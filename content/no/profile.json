@@ -1,0 +1,20 @@
+{
+  "name": "Eksempelperson",
+  "title": "Eksempelrolle",
+  "tagline": "En kort eksempeltekst for forsiden.",
+  "about": "Her kommer en kort profiltekst.",
+  "photo": {
+    "src": "/images/placeholder.webp",
+    "alt": "Plassholder for profilbilde",
+    "width": 480,
+    "height": 480
+  },
+  "links": {
+    "github": "https://github.com/",
+    "linkedin": "https://www.linkedin.com/",
+    "cv": {
+      "href": "/cv/placeholder-no.pdf",
+      "sizeBytes": 102400
+    }
+  }
+}

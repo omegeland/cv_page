@@ -1,0 +1,20 @@
+{
+  "name": "Example Person",
+  "title": "Sample role",
+  "tagline": "A sample introduction for the home page.",
+  "about": "A short profile will go here.",
+  "photo": {
+    "src": "/images/placeholder.webp",
+    "alt": "Profile photo placeholder",
+    "width": 480,
+    "height": 480
+  },
+  "links": {
+    "github": "https://github.com/",
+    "linkedin": "https://www.linkedin.com/",
+    "cv": {
+      "href": "/cv/placeholder-en.pdf",
+      "sizeBytes": 102400
+    }
+  }
+}

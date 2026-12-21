@@ -1,0 +1,9 @@
+[
+  {
+    "organisation": "Example school",
+    "degree": "Sample degree",
+    "start": "2022",
+    "end": "2025-06",
+    "bullets": ["Sample course."]
+  }
+]
