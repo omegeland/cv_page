@@ -1,11 +1,7 @@
 import type { ReactNode } from "react";
-import { defaultLocale } from "@/site.config";
 import "@/styles/globals.css";
 
+// html and body come from <Document>, so each page sets its own `lang`.
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <html lang={defaultLocale}>
-      <body>{children}</body>
-    </html>
-  );
+  return children;
 }
