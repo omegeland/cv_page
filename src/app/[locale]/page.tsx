@@ -9,6 +9,7 @@ import { Skills } from "@/components/sections/Skills";
 import { Volunteering } from "@/components/sections/Volunteering";
 import { Container } from "@/components/ui/Container";
 import { isLocale } from "@/lib/i18n";
+import { PersonJsonLd } from "@/lib/seo/PersonJsonLd";
 
 export default async function LocalePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -16,6 +17,7 @@ export default async function LocalePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <Container>
+      <PersonJsonLd locale={locale} />
       <Hero locale={locale} />
       <About locale={locale} />
       <Experience locale={locale} />
