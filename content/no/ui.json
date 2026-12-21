@@ -24,5 +24,7 @@
   "repository": "Kildekode",
   "liveSite": "Nettsted",
   "demo": "Demo",
-  "newTabLabel": "Åpnes i en ny fane"
+  "newTabLabel": "Åpnes i en ny fane",
+  "notFoundTitle": "Fant ikke siden",
+  "backHome": "Tilbake til forsiden"
 }

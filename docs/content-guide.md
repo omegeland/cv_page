@@ -19,7 +19,7 @@ Validation checks the data shape, not asset availability or translation quality.
 | `education.json`                       | Use the same fields with `degree` in place of `role`.                                                                                                                                                  |
 | `skills.json`                          | Give each group a `category` and a nonempty array of `items`.                                                                                                                                          |
 | `languages.json`                       | Give each language a `name` and a written `level`.                                                                                                                                                     |
-| `ui.json`                              | Translate section headings and shared controls. Navigation uses `sections[labelKey]`. Pass `newTabLabel` to external links.                                                                            |
+| `ui.json`                              | Translate section headings and shared controls. Navigation uses `sections[labelKey]`. Pass `newTabLabel` to external links. The 404 page uses `notFoundTitle` and `backHome`.                          |
 
 Use `"2025"` or `"2025-08"` for dates. Omit `end` for an ongoing entry.
 Keep a planned future end date if known. The timeline can use

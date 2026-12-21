@@ -24,5 +24,7 @@
   "repository": "Source code",
   "liveSite": "Live site",
   "demo": "Demo",
-  "newTabLabel": "Opens in a new tab"
+  "newTabLabel": "Opens in a new tab",
+  "notFoundTitle": "Page not found",
+  "backHome": "Back to the home page"
 }

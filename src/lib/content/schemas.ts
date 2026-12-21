@@ -84,6 +84,8 @@ export const uiSchema = z.strictObject({
   liveSite: text,
   demo: text,
   newTabLabel: text,
+  notFoundTitle: text,
+  backHome: text,
 });
 
 const localizedText = z.record(z.enum(locales), text);
