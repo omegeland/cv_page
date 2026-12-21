@@ -1,19 +1,29 @@
 import { notFound } from "next/navigation";
-import { getProfile } from "@/lib/content";
-import { isLocale, locales } from "@/lib/i18n";
-
-export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
+import { About } from "@/components/sections/About";
+import { Contact } from "@/components/sections/Contact";
+import { Education } from "@/components/sections/Education";
+import { Experience } from "@/components/sections/Experience";
+import { Hero } from "@/components/sections/Hero";
+import { Projects } from "@/components/sections/Projects";
+import { Skills } from "@/components/sections/Skills";
+import { Volunteering } from "@/components/sections/Volunteering";
+import { Container } from "@/components/ui/Container";
+import { isLocale } from "@/lib/i18n";
 
 export default async function LocalePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const profile = getProfile(locale);
+
   return (
-    <main lang={locale}>
-      <h1>{profile.name}</h1>
-      <p>{profile.title}</p>
-    </main>
+    <Container>
+      <Hero locale={locale} />
+      <About locale={locale} />
+      <Experience locale={locale} />
+      <Education locale={locale} />
+      <Skills locale={locale} />
+      <Projects locale={locale} />
+      <Volunteering locale={locale} />
+      <Contact locale={locale} />
+    </Container>
   );
 }
