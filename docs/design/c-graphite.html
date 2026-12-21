@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction C: Graphite</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#121212;--surface:#1b1b1c;--border:#2e2e30;--text:#ececea;--muted:#a3a39e;--accent:#ffb020;--on-accent:#1a1200;--r:6px;
+ --head:"Bricolage Grotesque",system-ui,sans-serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+[data-theme=light]{--bg:#faf8f4;--surface:#fff;--border:#dcd8cf;--text:#1a1a18;--muted:#5c5a54;--accent:#9a5b00;--on-accent:#fff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.65 var(--sans)}
+a{color:inherit}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+header{border-bottom:1px solid var(--border)}
+header .wrap{display:flex;gap:28px;align-items:center;height:64px;font:500 14px var(--mono)}
+.logo{font:700 20px var(--head);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:24px}nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--accent)}
+button{font:500 13px var(--mono);background:none;color:var(--muted);border:0;border-bottom:1px solid var(--border);padding:4px 2px;cursor:pointer}button:hover{color:var(--accent);border-color:var(--accent)}
+.hero{padding:104px 0 80px}
+.kicker{font:500 13px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.12em}
+h1{font:700 clamp(3rem,10vw,7rem)/.95 var(--head);letter-spacing:-.04em;margin:20px 0 28px}
+.lead{max-width:50ch;color:var(--muted);font-size:1.2rem}
+.cta{display:flex;gap:28px;margin-top:36px;font:500 15px var(--mono);flex-wrap:wrap}
+.cta a{padding-bottom:3px;border-bottom:2px solid var(--border);text-decoration:none}.cta a:hover{border-color:var(--accent);color:var(--accent)}
+.cta a.p{background:var(--accent);color:var(--on-accent);padding:10px 20px;border:0;border-radius:var(--r);font-weight:500}.cta a.p:hover{color:var(--on-accent);filter:brightness(1.08)}
+section{border-top:1px solid var(--border);padding:48px 0;display:grid;grid-template-columns:200px 1fr;gap:32px}
+@media(max-width:720px){section{grid-template-columns:1fr;gap:20px}}
+h2{font:500 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.item{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:0 0 32px}.item+.item{border-top:1px dashed var(--border);padding-top:32px}
+@media(max-width:560px){.item{grid-template-columns:1fr;gap:4px}}
+.item time{font:13px var(--mono);color:var(--muted);padding-top:5px}
+h3{font:700 1.35rem var(--head);letter-spacing:-.01em}.org{color:var(--accent);font:500 14px var(--mono)}
+.item ul{margin:10px 0 0;padding-left:18px;color:var(--muted)}
+.card{display:block;text-decoration:none;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);padding:24px;max-width:460px;position:relative;transition:border-color .15s}
+.card::after{content:"↗";position:absolute;top:20px;right:22px;font:20px var(--mono);color:var(--muted);transition:color .15s}
+.card:hover{border-color:var(--accent)}.card:hover::after{color:var(--accent)}
+.card .n{font:500 13px var(--mono);color:var(--accent)}.card h3{margin:8px 0 6px}.card p{color:var(--muted);margin-bottom:14px}
+.tags{display:flex;gap:6px 14px;flex-wrap:wrap;font:13px var(--mono);color:var(--muted)}.tags span::before{content:"#"}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="wrap"><a class="logo" href="#">F.E.</a>
+<nav aria-label="Main"><a href="#exp">Experience</a><a href="#proj">Projects</a><a href="#">Skills</a></nav>
+<button aria-label="Language">NO / EN</button><button id="t" aria-label="Toggle theme">Theme</button></div></header>
+<main class="wrap">
+<div class="hero"><p class="kicker">Software developer</p>
+<h1>Fornavn<br>Etternavn.</h1>
+<p class="lead">Placeholder profile text: builds reliable web and desktop tools, cares about clean interfaces and readable code.</p>
+<div class="cta"><a class="p" href="#">Download CV</a><a href="#">GitHub</a><a href="#">LinkedIn</a></div></div>
+<section id="exp"><h2>Experience</h2><div>
+<div class="item"><time>2024-06 – now</time><div><h3>Software Developer</h3><div class="org">Company AB</div><ul><li>Placeholder bullet describing an outcome.</li><li>Another placeholder bullet.</li></ul></div></div>
+<div class="item"><time>2022-08 – 2024-05</time><div><h3>Junior Developer</h3><div class="org">Another Org</div><ul><li>Placeholder bullet describing an outcome.</li></ul></div></div></div></section>
+<section id="proj"><h2>Projects</h2><a class="card" href="#"><div class="n">01 · 2025</div><h3>Project name</h3><p>One-sentence summary of what the project does and why it matters.</p><div class="tags"><span>typescript</span><span>react</span><span>node</span></div></a></section>
+</main>
+<script>const r=document.documentElement;document.getElementById('t').onclick=()=>r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'</script>
+</body></html>
