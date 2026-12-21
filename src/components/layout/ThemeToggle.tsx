@@ -24,7 +24,13 @@ export function ThemeToggle({ label }: { label: string }) {
       aria-pressed={light}
       onClick={() => {
         const theme = isLight() ? "dark" : "light";
+        // The switch is instant (decision.md), so hold transitions off for it.
+        const still = document.createElement("style");
+        still.textContent = "*,::before,::after{transition:none!important}";
+        document.head.append(still);
         document.documentElement.dataset.theme = theme;
+        void document.body.offsetHeight; // apply the colours before restoring
+        still.remove();
         try {
           localStorage.setItem("theme", theme);
         } catch {

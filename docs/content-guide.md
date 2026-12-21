@@ -7,8 +7,10 @@ check runs before `pnpm build`. Fix the reported file and field, then rerun.
 
 The repository is public. Keep phone numbers, email addresses, home addresses
 and birth years out of the content. Review downloads and image metadata before
-publishing. The sample image paths and PDF sizes are placeholders until T12.
-Validation checks the data shape, not asset availability or translation quality.
+publishing. The sample photo, CV PDFs and PDF sizes are placeholders until T12.
+Validation checks the data shape and that the photo, CV and cover files exist
+under `public/`. It does not check translation quality. Match the file name's
+case exactly: Windows ignores it, but CI and the host may not.
 
 ## Locale files
 
