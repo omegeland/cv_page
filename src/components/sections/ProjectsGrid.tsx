@@ -66,17 +66,12 @@ export function ProjectsGrid({
           <Link
             href={`/${locale}/projects/${project.slug}`}
             className="block h-full rounded-card"
-            aria-labelledby={`project-${project.slug}`}
           >
             <Card interactive className="flex h-full flex-col">
               <ProjectCover cover={project.cover} compact />
               <div className="flex flex-1 flex-col gap-3 p-5.5">
                 <ProjectFacts project={project} />
-                <Heading
-                  id={`project-${project.slug}`}
-                  level={headingLevel}
-                  size="lg"
-                >
+                <Heading level={headingLevel} size="lg">
                   {project.title}
                 </Heading>
                 <Text muted className="flex-1">
