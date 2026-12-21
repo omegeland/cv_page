@@ -1,7 +1,7 @@
 # T05: App shell and page skeleton
 
 **Depends on:** T03, T04
-**Owns:** `src/components/layout/`, `src/app/[locale]/layout.tsx`, `src/app/[locale]/page.tsx`, `src/app/not-found.tsx`, stub files in `src/components/sections/`, initial stub `src/lib/seo/metadata.ts`
+**Owns:** `src/app/page.tsx` and `src/app/layout.tsx` (integrate the redirect with locale layouts and ensure each page has only one html/body pair), `src/components/layout/`, `src/app/[locale]/layout.tsx`, `src/app/[locale]/page.tsx`, `src/app/not-found.tsx`, stub files in `src/components/sections/`, initial stub `src/lib/seo/metadata.ts`
 **Do not touch:** `lib/content` schemas, tokens
 
 ## Goal
