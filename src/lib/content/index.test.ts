@@ -18,8 +18,14 @@ import {
 import { locales } from "@/site.config";
 
 function fixture() {
-  const root = mkdtempSync(join(tmpdir(), "cv-content-"));
-  onTestFinished(() => rmSync(root, { recursive: true, force: true }));
+  const base = mkdtempSync(join(tmpdir(), "cv-content-"));
+  onTestFinished(() => rmSync(base, { recursive: true, force: true }));
+  const root = join(base, "content");
+  const publicDir = join(base, "public");
+  mkdirSync(root);
+  for (const dir of ["images", "cv"])
+    mkdirSync(join(publicDir, dir), { recursive: true });
+  writeFileSync(join(publicDir, "images", "sample.webp"), "");
   for (const locale of locales) {
     const dir = join(root, locale);
     mkdirSync(dir);
@@ -32,6 +38,9 @@ function fixture() {
       languages: [],
       volunteering: [],
     };
+    const { photo, links } = documents.profile;
+    for (const src of [photo.src, links.cv.href])
+      writeFileSync(join(publicDir, src), "");
     for (const [name, data] of Object.entries(documents)) {
       writeFileSync(join(dir, name + ".json"), JSON.stringify(data));
     }
@@ -64,7 +73,7 @@ function fixture() {
     return dir;
   }
   const dir = project("first", 2);
-  return { root, dir, project, ...createContentLoader(root) };
+  return { root, publicDir, dir, project, ...createContentLoader(root) };
 }
 
 test("all checked-in content passes validation", () => {
@@ -90,6 +99,17 @@ test("reports the file and missing field", () => {
   const { root, validateContent } = fixture();
   writeFileSync(join(root, "en", "profile.json"), "{}");
   expect(validateContent).toThrow(/profile\.json[\s\S]*name/);
+});
+
+test.each([
+  "images/placeholder.webp",
+  "cv/placeholder-en.pdf",
+  "images/sample.webp",
+])("requires the referenced file public/%s", (file) => {
+  const { publicDir, validateContent } = fixture();
+  expect(validateContent).not.toThrow();
+  rmSync(join(publicDir, file));
+  expect(validateContent).toThrow("no file at public/" + file);
 });
 
 test("rejects mismatched locale files", () => {

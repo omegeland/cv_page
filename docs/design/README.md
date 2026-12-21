@@ -44,13 +44,11 @@ Three static mockups. Open each file in a browser; the **Theme** button flips da
 
 All pairs pass AA. Body text and muted text also pass AAA (7.0) in dark; muted in light is 6.4 to 7.3 (AA). B's light headline gradient ends at `#0d7f72` (4.57 on bg).
 
-## Recommendation: A, Terminal
+## Original recommendation: A, Terminal
+
+Kept for reference. The owner chose B instead; see [decision.md](decision.md).
 
 - Most clearly "techy" without being a costume: mono headings and a prompt-style hero read as developer at a glance, which fits recruiters scanning for a dev.
 - Cheapest to build and keep accessible: flat borders, no blur or gradients, tiny motion budget. Good for Lighthouse and print (T14, T15).
 - Dark default feels native; the light variant stays recognisably the same site.
 - Risk: the green accent is common in dev themes. If it feels generic, C is the next pick (more distinctive, more editorial). B is the most polished but the heaviest (blur, gradients, glow) and the least "CV-like".
-
-## Next
-
-Owner picks A, B or C (or a mix, e.g. "A with C's amber"). Then `decision.md` is written with palette, fonts, radii, spacing scale, motion rules and AA results, for T03 to turn into tokens.

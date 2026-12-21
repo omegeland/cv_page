@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { locales, type Locale } from "../../site.config.ts";
@@ -101,6 +101,17 @@ export function createContentLoader(root: string) {
     return { meta, source };
   }
 
+  // Asset paths are relative to public/, the folder next to content/.
+  function checkAsset(source: string, src: string) {
+    const path = decodeURI(src);
+    const file = join(root, "..", "public", path);
+    if (
+      path.includes("..") ||
+      !statSync(file, { throwIfNoEntry: false })?.isFile()
+    )
+      throw new Error(`${source}: no file at public${path}`);
+  }
+
   function validateContent() {
     checkFiles(root, [...locales, "projects"]);
     const entries = Object.values(documents);
@@ -109,13 +120,20 @@ export function createContentLoader(root: string) {
       const dir = join(root, locale);
       checkFiles(dir, files);
       for (const entry of entries) entry.load(locale);
+      const { photo, links } = documents.profile.load(locale);
+      const profile = join(dir, documents.profile.file);
+      checkAsset(profile, photo.src);
+      checkAsset(profile, links.cv.href);
     }
     for (const slug of projectSlugs()) {
       checkFiles(projectPath(slug), [
         "meta.json",
         ...locales.map((locale) => locale + ".mdx"),
       ]);
-      for (const locale of locales) getProject(slug, locale);
+      for (const locale of locales) {
+        const { cover } = getProject(slug, locale).meta;
+        if (cover) checkAsset(join(projectPath(slug), "meta.json"), cover.src);
+      }
     }
   }
 

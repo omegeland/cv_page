@@ -16,8 +16,7 @@ pnpm run --if-present validate:content
 pnpm build
 ```
 
-Content validation skips until T04 adds the script. Once present, a validation
-failure fails the job. T13 and T14 will each build their own `out/` in
+A content validation failure fails the job. T13 and T14 will each build their own `out/` in
 `e2e.yml` and `lighthouse.yml`, respectively.
 
 ## Protect main
