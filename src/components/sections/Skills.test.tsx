@@ -6,8 +6,8 @@ import { Skills } from "./Skills";
 vi.mock(import("@/lib/content"), async (importOriginal) => ({
   ...(await importOriginal()),
   getSkills: (locale) => [
-    { category: `Web-${locale}`, items: ["HTML", "CSS"] },
-    { category: "Tools", items: ["Git"] },
+    { category: `Web-${locale}`, items: ["React", "Next.js"] },
+    { category: "Other", items: ["Project coordination"] },
   ],
   getLanguages: (locale) => [
     { name: `Language-${locale}`, level: "C2" },
@@ -22,6 +22,13 @@ it.each(["no", "en"] as const)(
     const html = render(<Skills locale={locale} />);
     expect(html).toContain('id="skills"');
     expect(html).toContain(`>${sections.skills}</h2>`);
+    const icons = html.match(/<svg[^>]*>/g) ?? [];
+    expect(icons).toHaveLength(3);
+    for (const icon of icons) {
+      expect(icon).toContain('aria-hidden="true"');
+      expect(icon).toContain('focusable="false"');
+      expect(icon).toContain('fill="currentColor"');
+    }
 
     const groups = [
       ...html.matchAll(/<h3[^>]*>(.*?)<\/h3><ul[^>]*>(.*?)<\/ul>/g),
@@ -37,8 +44,8 @@ it.each(["no", "en"] as const)(
         ),
       ]),
     ).toEqual([
-      [`Web-${locale}`, ["HTML", "CSS"]],
-      ["Tools", ["Git"]],
+      [`Web-${locale}`, ["React", "Next.js"]],
+      ["Other", ["Project coordination"]],
       [sections.languages, [`Language-${locale} C2`, "Second A1"]],
     ]);
   },
