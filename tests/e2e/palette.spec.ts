@@ -1,11 +1,21 @@
 import { AxeBuilder } from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** The shortcut exists only after hydration, so press it until the dialog opens. */
+async function openPalette(page: Page) {
+  for (let attempt = 0; attempt < 40; attempt++) {
+    await page.keyboard.press("Control+k");
+    if ((await page.locator("dialog[open]").count()) > 0) return;
+    await page.waitForTimeout(250);
+  }
+  throw new Error("The command palette never opened");
+}
 
 test("search, move across groups and open a project with the keyboard", async ({
   page,
 }) => {
   await page.goto("/en");
-  await page.keyboard.press("Control+k");
+  await openPalette(page);
   const dialog = page.getByRole("dialog", { name: "Command palette" });
   const input = dialog.getByRole("combobox");
   await expect(input).toBeFocused();
@@ -64,7 +74,7 @@ test("the theme action updates the page and persists after reload", async ({
   page,
 }) => {
   await page.goto("/no");
-  await page.keyboard.press("Control+k");
+  await openPalette(page);
   const input = page.getByRole("combobox");
   await input.fill("mork");
   await expect(page.getByRole("status")).toHaveText("1");
@@ -82,7 +92,7 @@ for (const theme of ["dark", "light"]) {
       theme,
     );
     await page.goto("/en");
-    await page.keyboard.press("Control+k");
+    await openPalette(page);
     await expect(page.getByRole("combobox")).toBeFocused();
     await page.evaluate(() => document.fonts.ready);
     const { violations } = await new AxeBuilder({ page }).analyze();
