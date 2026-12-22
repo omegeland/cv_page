@@ -41,6 +41,15 @@ describe("Timeline", () => {
     expect(entries[0]).toBe(ended);
   });
 
+  it("staggers the list items after the section heading, leaving cards independent", () => {
+    const html = render(<Timeline entries={[ended, ongoing]} locale="en" />);
+    expect(html.match(/<li class="reveal [^>]*--reveal-i:\d+/g)).toEqual([
+      expect.stringContaining("--reveal-i:1"),
+      expect.stringContaining("--reveal-i:2"),
+    ]);
+    expect(html).not.toContain("transform");
+  });
+
   it("leaves out the bullet list when there are no bullets", () => {
     expect(render(<Timeline entries={[ended]} locale="en" />)).not.toContain(
       "<ul",

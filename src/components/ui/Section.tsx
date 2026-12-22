@@ -1,4 +1,5 @@
-import type { ComponentProps, ReactNode } from "react";
+import { Children, type ComponentProps, type ReactNode } from "react";
+import { Reveal } from "@/components/effects/Reveal";
 import { cx } from "./cx";
 import { Heading } from "./Heading";
 
@@ -16,18 +17,26 @@ export function Section({
   ...props
 }: SectionProps) {
   const headingId = `${id}-heading`;
+  const heading = (
+    <Heading level={2} id={headingId} className="mb-7">
+      {title}
+    </Heading>
+  );
   return (
     <section
       id={id}
       aria-labelledby={headingId}
       // scroll-mt keeps anchored headings clear of the sticky header.
-      className={cx("scroll-mt-20 py-14", className)}
+      className={cx("cv-section scroll-mt-20 py-14", className)}
       {...props}
     >
-      <Heading level={2} id={headingId} className="mb-7">
-        {title}
-      </Heading>
-      {children}
+      {Children.map([heading, children], (block, index) =>
+        id === "hero" || block == null ? (
+          block
+        ) : (
+          <Reveal stagger={index}>{block}</Reveal>
+        ),
+      )}
     </section>
   );
 }

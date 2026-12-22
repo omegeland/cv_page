@@ -21,6 +21,33 @@ describe("ui primitives", () => {
     expect(html).toMatch(/<h2 [^>]*id="work-heading"[^>]*>Work<\/h2>/);
   });
 
+  it("staggers the section heading, introduction and content in reading order", () => {
+    const html = render(
+      <Section id="work" title="Work">
+        <p>Intro</p>
+        <article>Details</article>
+      </Section>,
+    );
+    expect(html.match(/--reveal-i:\d+/g)).toEqual([
+      "--reveal-i:0",
+      "--reveal-i:1",
+      "--reveal-i:2",
+    ]);
+    expect(html).toMatch(
+      /Work<\/h2>.*<p>Intro<\/p>.*<article>Details<\/article>/,
+    );
+  });
+
+  it("keeps hero content outside scroll reveals", () => {
+    const html = render(
+      <Section id="hero" title="Name">
+        <p>Tagline</p>
+      </Section>,
+    );
+    expect(html).not.toContain("reveal");
+    expect(html).toContain("Name</h2><p>Tagline</p>");
+  });
+
   it("separates heading level from visual size", () => {
     const html = render(
       <Heading level={1} size="2xl">
