@@ -7,6 +7,10 @@
 @import "./effects/scroll.css";
 @import "./effects/projects.css";
 @import "./effects/palette.css";
+@import "./effects/hero-text.css";
+@import "./effects/cursor.css";
+@import "./effects/progress.css";
+@import "./effects/transitions.css";
 
 /*
  * Design tokens (docs/design/tokens.md). Frozen: change them only in a
