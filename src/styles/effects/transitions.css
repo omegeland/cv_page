@@ -1,1 +1,40 @@
 /* Owner: M6b. Only this task edits this file; it is imported from globals.css. */
+
+/*
+ * Page transitions: a cross-document view transition, so it runs on full loads
+ * (the language switcher is one). Client-side <Link> navigations are not
+ * documents and stay instant. Browsers without support ignore the rule.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  html:not([data-vt])::view-transition-group(root) {
+    animation-duration: 250ms;
+    animation-timing-function: var(--ease-out);
+  }
+}
+
+/*
+ * Theme reveal: ThemeToggle sets html[data-vt="theme"] and --vt-x/y/r only
+ * when motion is allowed. The new theme grows as a circle from the button.
+ */
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+  }
+}
+
+html[data-vt="theme"]::view-transition-old(root),
+html[data-vt="theme"]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+html[data-vt="theme"]::view-transition-new(root) {
+  animation: theme-reveal 500ms var(--ease-in-out) both;
+}
