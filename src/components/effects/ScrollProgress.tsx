@@ -1,4 +1,3 @@
-// TODO(M5): scroll progress bar.
 export function ScrollProgress() {
-  return null;
+  return <div aria-hidden="true" className="scroll-progress" />;
 }
