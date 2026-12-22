@@ -1,6 +1,10 @@
 [
   {
-    "name": "Example language",
+    "name": "Norwegian",
+    "level": "Native"
+  },
+  {
+    "name": "English",
     "level": "Fluent"
   }
 ]

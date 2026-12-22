@@ -1,0 +1,108 @@
+/* Owner: M2. Only this task edits this file; it is imported from globals.css. */
+
+/* Peak blob alpha. Light theme is much quieter so text keeps its contrast. */
+:root {
+  --aurora: 0.26;
+  --aurora-dots: 0.1;
+}
+
+[data-theme="light"] {
+  --aurora: 0.09;
+  --aurora-dots: 0.06;
+}
+
+/* The hero section is the anchor; its own stacking context keeps z-index -1 behind its text. */
+#hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Clips blobs and their drift so nothing can widen the page or shift layout. */
+  contain: paint;
+  /* Fades every edge so the section box never shows; the bottom blends into the next section. */
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 14%, #000 50%, transparent),
+    linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+  mask-composite: intersect;
+}
+
+/* Very faint dotted grid, fading out toward the edges. */
+.hero-aurora::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--text) calc(var(--aurora-dots) * 100%), transparent)
+      1px,
+    transparent 1.5px
+  );
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 50% 35%, #000, transparent 70%);
+}
+
+.hero-aurora > span {
+  position: absolute;
+  border-radius: 50%;
+  /* Gradient falls to transparent well inside the box: soft without filter: blur(). */
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--blob) calc(var(--aurora) * 100%), transparent),
+    transparent
+  );
+}
+
+.hero-aurora > span:nth-child(1) {
+  --blob: var(--accent);
+  width: 70%;
+  aspect-ratio: 1;
+  top: -35%;
+  left: -12%;
+}
+
+.hero-aurora > span:nth-child(2) {
+  --blob: var(--accent-2);
+  width: 60%;
+  aspect-ratio: 1;
+  top: -22%;
+  right: -14%;
+  opacity: 0.85;
+}
+
+.hero-aurora > span:nth-child(3) {
+  --blob: var(--accent);
+  width: 50%;
+  aspect-ratio: 1;
+  top: 10%;
+  left: 28%;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-aurora > span {
+    animation: aurora-drift 40s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .hero-aurora > span:nth-child(2) {
+    animation-duration: 34s;
+    animation-direction: alternate-reverse;
+  }
+  .hero-aurora > span:nth-child(3) {
+    animation-duration: 48s;
+    animation-delay: -16s;
+  }
+
+  @keyframes aurora-drift {
+    from {
+      transform: translate3d(-6%, -4%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(8%, 6%, 0) scale(1.15);
+    }
+  }
+}

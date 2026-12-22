@@ -16,7 +16,12 @@ const phonePatterns = [
 test("built HTML contains no email addresses or phone numbers", () => {
   expect(htmlFiles.length).toBeGreaterThan(0);
   for (const file of htmlFiles) {
-    const html = readFileSync("out/" + file, "utf8");
+    // SVG path data (skill icons) is long digit runs that look like phone numbers.
+    // It is split across script chunks, so drop long runs of path syntax instead.
+    const html = readFileSync("out/" + file, "utf8").replace(
+      /[MmLlHhVvCcSsQqTtAaZz\d.,\s-]{60,}/g,
+      " ",
+    );
     // Keep any leaked contact details out of the CI log.
     expect.soft(email.test(html), `email address in ${file}`).toBe(false);
     const hasPhone = phonePatterns.some((pattern) => pattern.test(html));

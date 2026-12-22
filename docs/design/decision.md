@@ -83,11 +83,13 @@ Body line length stays at or under 65ch; hero lead at or under 54ch.
 
 ## Motion
 
-- Mood: quiet and smooth. Motion confirms interaction; it never decorates.
-- Hover on cards: translateY(-4px) plus glow, 200ms ease-out. Colour and border changes 150ms.
-- Allowed on load: a single fade and 8px rise of the hero, 400ms, once. No scroll-jacking, parallax or looping animation.
-- Only animate `transform`, `opacity`, `box-shadow` and colour.
-- `prefers-reduced-motion: reduce`: all transforms and entrance animations off; colour changes stay instant. The theme switches without a transition.
+Principle: **Midnight, alive.** The page reacts to the visitor. Full rules, tokens, budget and per-effect table are in [motion.md](motion.md); this section is the summary. It replaces the older "motion never decorates, no parallax, no looping" rule, which the owner relaxed.
+
+- Allowed: pointer spotlight and glow on the background and cards, card tilt, magnetic buttons, a slow CSS-only aurora behind the hero (pausable), a hero tagline typed once, scroll reveal with stagger, a timeline line that draws on scroll, a scroll progress bar, view transitions (page and theme), a command palette.
+- Still forbidden: scroll-jacking, hiding the native cursor, anything that makes text hard to read, autoplay beyond the ambient aurora, animating layout properties.
+- Only animate `transform`, `opacity`, `box-shadow`, colour, `clip-path` and `background-position` or custom-property gradients. Never width, height, margin, top or left.
+- Content never depends on motion. Every effect is off under `prefers-reduced-motion: reduce`, and pointer effects are also off for touch and coarse pointers.
+- Hover on cards keeps its lift and glow (200ms ease-out). Colour and border changes 150ms.
 - Theme script runs before paint so there is no flash; first visit follows dark, then the stored choice.
 
 ## Dark and light handling

@@ -1,6 +1,6 @@
 // Run by .github/workflows/lighthouse.yml against an existing out/. See docs/performance.md.
 const origin = "http://localhost:3014";
-const paths = ["/no", "/en", "/no/projects", "/no/projects/example"];
+const paths = ["/no", "/en", "/no/projects", "/no/projects/app-launcher"];
 const score = ["error", { minScore: 0.95, aggregationMethod: "median" }];
 const budget = (maxNumericValue) => [
   "warn",

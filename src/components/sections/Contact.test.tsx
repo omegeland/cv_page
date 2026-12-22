@@ -26,8 +26,9 @@ describe.each(locales)("Contact (%s)", (locale) => {
     }
   });
 
-  it("offers the local CV for download with its format and size", () => {
+  it("offers the local CV for download with its format and size, if there is one", () => {
     const link = links.find((anchor) => anchor.includes(downloadCv));
+    if (!cv) return expect(link).toBeUndefined();
     expect(link).toContain(`href="${cv.href}"`);
     expect(link).toContain('download=""');
     const size = Math.ceil(cv.sizeBytes / 1000).toLocaleString(locale, {

@@ -1,9 +1,11 @@
 [
   {
-    "organisation": "Example organisation",
-    "role": "Sample volunteer role",
-    "start": "2024",
-    "end": "2025",
-    "bullets": ["Example responsibility."]
+    "organisation": "Abakurevyen",
+    "role": "Web developer and stage crew",
+    "start": "2026",
+    "end": "2027",
+    "bullets": [
+      "Builds sets and props, works on stage during performances and helps develop a new website with React and TypeScript."
+    ]
   }
 ]

@@ -1,7 +1,7 @@
 import type { Locale } from "@/site.config";
 
 /** Runs before paint. `pageshow` re-applies the choice after a bfcache restore. */
-export const themeScript = `(function(){function a(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}}a();addEventListener("pageshow",a)})()`;
+export const themeScript = `(function(){function a(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}}document.documentElement.classList.add("js-motion");a();addEventListener("pageshow",a)})()`;
 
 /** The same page in another locale. `pathname` starts with `/{from}`. */
 export function swapLocale(pathname: string, from: Locale, to: Locale) {

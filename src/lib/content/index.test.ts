@@ -17,6 +17,16 @@ import {
 } from "@/lib/content";
 import { locales } from "@/site.config";
 
+function withCv(profile: ReturnType<typeof getProfile>) {
+  return {
+    ...profile,
+    links: {
+      ...profile.links,
+      cv: { href: "/cv/sample.pdf", sizeBytes: 1 },
+    },
+  };
+}
+
 function fixture() {
   const base = mkdtempSync(join(tmpdir(), "cv-content-"));
   onTestFinished(() => rmSync(base, { recursive: true, force: true }));
@@ -30,7 +40,8 @@ function fixture() {
     const dir = join(root, locale);
     mkdirSync(dir);
     const documents = {
-      profile: getProfile(locale),
+      // The real profile has no CV yet; the fixture exercises the optional field.
+      profile: withCv(getProfile(locale)),
       ui: getUi(locale),
       experience: [],
       education: [],
@@ -102,8 +113,8 @@ test("reports the file and missing field", () => {
 });
 
 test.each([
-  "images/placeholder.webp",
-  "cv/placeholder-en.pdf",
+  getProfile("no").photo.src.slice(1),
+  "cv/sample.pdf",
   "images/sample.webp",
 ])("requires the referenced file public/%s", (file) => {
   const { publicDir, validateContent } = fixture();

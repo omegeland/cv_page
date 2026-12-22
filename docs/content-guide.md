@@ -7,21 +7,23 @@ check runs before `pnpm build`. Fix the reported file and field, then rerun.
 
 The repository is public. Keep phone numbers, email addresses, home addresses
 and birth years out of the content. Review downloads and image metadata before
-publishing. The sample photo, CV PDFs and PDF sizes are placeholders until T12.
+publishing. Exception, decided by the owner on 2026-12-21: the CV PDF holds phone, address
+and birth year and is for local use only. It is excluded through
+`.git/info/exclude`; do not commit it to this repository without a new decision.
 Validation checks the data shape and that the photo, CV and cover files exist
 under `public/`. It does not check translation quality. Match the file name's
 case exactly: Windows ignores it, but CI and the host may not.
 
 ## Locale files
 
-| File                                   | What to edit                                                                                                                                                                                           |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `profile.json`                         | Set `name`, `title`, a one-line `tagline`, `about`, `photo` and `links`. Use HTTPS for `github` and `linkedin`. Give `cv` a PDF `href` and the actual `sizeBytes`. Both locales can use the same file. |
-| `experience.json`, `volunteering.json` | List entries in display order with `organisation`, `role`, `start`, optional `end` and a `bullets` array.                                                                                              |
-| `education.json`                       | Use the same fields with `degree` in place of `role`.                                                                                                                                                  |
-| `skills.json`                          | Give each group a `category` and a nonempty array of `items`.                                                                                                                                          |
-| `languages.json`                       | Give each language a `name` and a written `level`.                                                                                                                                                     |
-| `ui.json`                              | Translate section headings and shared controls. Navigation uses `sections[labelKey]`. Pass `newTabLabel` to external links. The 404 page uses `notFoundTitle` and `backHome`.                          |
+| File                                   | What to edit                                                                                                                                                                                                                                                                                                                 |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `profile.json`                         | Set `name`, `title`, a one-line `tagline`, `about`, `photo` and `links`. Use HTTPS for `github` and `linkedin`. Optionally give `cv` a PDF `href` and the actual `sizeBytes` (the links and button hide while it is absent; add it only for a PDF without phone, address or birth year). Both locales can use the same file. |
+| `experience.json`, `volunteering.json` | List entries in display order with `organisation`, `role`, `start`, optional `end` and a `bullets` array.                                                                                                                                                                                                                    |
+| `education.json`                       | Use the same fields with `degree` in place of `role`.                                                                                                                                                                                                                                                                        |
+| `skills.json`                          | Give each group a `category` and a nonempty array of `items`.                                                                                                                                                                                                                                                                |
+| `languages.json`                       | Give each language a `name` and a written `level`.                                                                                                                                                                                                                                                                           |
+| `ui.json`                              | Translate section headings and shared controls. Navigation uses `sections[labelKey]`. Pass `newTabLabel` to external links. The 404 page uses `notFoundTitle` and `backHome`.                                                                                                                                                |
 
 Use `"2025"` or `"2025-08"` for dates. Omit `end` for an ongoing entry.
 Keep a planned future end date if known. The timeline can use

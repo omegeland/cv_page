@@ -1,8 +1,27 @@
 [
   {
-    "organisation": "Eksempelorganisasjon",
-    "role": "Eksempelstilling",
-    "start": "2025-08",
-    "bullets": ["Eksempel på en oppgave."]
+    "organisation": "Consto AS",
+    "role": "Studentingeniør",
+    "start": "2026-06",
+    "end": "2026-07",
+    "bullets": ["Bidro med varierte praktiske oppgaver i et byggeprosjekt."]
+  },
+  {
+    "organisation": "Mekk Midtun",
+    "role": "Butikkmedarbeider",
+    "start": "2023-10",
+    "end": "2025-07",
+    "bullets": [
+      "Hadde selvstendig ansvar for daglig butikkdrift, kundeservice og varierte arbeidsoppgaver i et hektisk arbeidsmiljø."
+    ]
+  },
+  {
+    "organisation": "Unik VVS",
+    "role": "Butikkmedarbeider",
+    "start": "2021-12",
+    "end": "2023-10",
+    "bullets": [
+      "Samarbeidet med kollegaer om effektiv butikkdrift og veiledet kunder i valg av baderomsprodukter og tilbehør."
+    ]
   }
 ]

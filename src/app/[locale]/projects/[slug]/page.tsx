@@ -93,7 +93,7 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </header>
         <div className="overflow-hidden rounded-card border border-border bg-surface">
-          <ProjectCover cover={meta.cover} />
+          <ProjectCover cover={meta.cover} title={meta.title} />
         </div>
         {await renderProjectBody(source, t.newTabLabel)}
       </article>

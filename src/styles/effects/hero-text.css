@@ -1,0 +1,71 @@
+/* Owner: M2b. Only this task edits this file; it is imported from globals.css. */
+
+/* Hero entrance stagger: each part sets --i; the keyframes are the global `enter`. */
+.hero-in {
+  animation: enter var(--transition-duration-enter) ease-out both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+/* Magnetic buttons: JS sets `translate`; the transition is the spring back. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .magnetic {
+    transition: translate var(--dur-base) var(--ease-out);
+  }
+}
+
+/*
+ * Typed tagline. The full sentence is in the DOM and keeps its final box; a
+ * stepped clip-path reveals it and a caret rides the same steps. --chars is set
+ * inline from the tagline length. Only at widths where it stays on one line.
+ */
+@media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
+  .typed {
+    --type-delay: 0.7s;
+    --type-time: calc(var(--chars) * 40ms);
+    position: relative;
+  }
+  .typed-text {
+    animation: type var(--type-time) steps(var(--chars)) var(--type-delay)
+      backwards;
+  }
+  /* The caret is a full-width box whose right border sweeps along the text. */
+  .typed::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 100%;
+    border-right: 2px solid var(--accent);
+    animation:
+      caret-move var(--type-time) steps(var(--chars)) var(--type-delay) both,
+      caret-blink 0.8s steps(1) calc(var(--type-delay) + var(--type-time)) 2,
+      caret-out var(--dur-slow) ease-out
+        calc(var(--type-delay) + var(--type-time) + 1.6s) forwards;
+    pointer-events: none;
+  }
+  @keyframes type {
+    from {
+      clip-path: inset(-0.25em 100% -0.25em 0);
+    }
+    to {
+      clip-path: inset(-0.25em -0.25em -0.25em 0);
+    }
+  }
+  @keyframes caret-move {
+    from {
+      translate: -100% 0;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+  @keyframes caret-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes caret-out {
+    to {
+      opacity: 0;
+    }
+  }
+}

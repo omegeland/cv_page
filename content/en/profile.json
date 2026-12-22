@@ -1,20 +1,16 @@
 {
-  "name": "Example Person",
-  "title": "Sample role",
-  "tagline": "A sample introduction for the home page.",
-  "about": "A short profile will go here.",
+  "name": "Ole-Mathias Midtun Egeland",
+  "title": "Computer Science",
+  "tagline": "Interested in software development and artificial intelligence.",
+  "about": "MSc student in Computer Science at NTNU with a bachelor's degree in computer engineering from Western Norway University of Applied Sciences. Interested in software development and artificial intelligence, with experience from development projects during my studies. Motivated by building technical solutions and contributing to a strong engineering environment.",
   "photo": {
-    "src": "/images/placeholder.webp",
-    "alt": "Profile photo placeholder",
+    "src": "/images/profile.webp",
+    "alt": "Portrait of Ole-Mathias Midtun Egeland",
     "width": 480,
     "height": 480
   },
   "links": {
-    "github": "https://github.com/",
-    "linkedin": "https://www.linkedin.com/",
-    "cv": {
-      "href": "/cv/placeholder-en.pdf",
-      "sizeBytes": 102400
-    }
+    "github": "https://github.com/omegeland",
+    "linkedin": "https://www.linkedin.com/in/omegeland"
   }
 }

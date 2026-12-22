@@ -1,9 +1,16 @@
 [
   {
-    "organisation": "Eksempelskolen",
-    "degree": "Eksempelstudium",
-    "start": "2022",
+    "organisation": "NTNU",
+    "degree": "Master i datateknologi",
+    "start": "2025-08",
+    "end": "2027-06",
+    "bullets": []
+  },
+  {
+    "organisation": "Høgskulen på Vestlandet (HVL)",
+    "degree": "Bachelor i dataingeniør",
+    "start": "2022-08",
     "end": "2025-06",
-    "bullets": ["Eksempel på et fag."]
+    "bullets": []
   }
 ]

@@ -1,0 +1,71 @@
+/* Never fade a target, a focused control, or a whole list over its own reveals. */
+html:not(.js-motion) :is(.cv-section, .timeline) .reveal,
+html.js-motion .cv-section:is(:target, :focus-within) .reveal,
+html.js-motion .cv-section > .reveal:has(.reveal) {
+  animation: none;
+  transition: none;
+  opacity: 1;
+  translate: none;
+}
+
+.timeline::before,
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 2.25rem;
+  pointer-events: none;
+}
+
+.timeline::before {
+  left: calc(0.375rem - 1px);
+  width: 2px;
+  bottom: 0;
+  background: linear-gradient(var(--accent) 0%, var(--accent) 80%, transparent);
+  transform-origin: top;
+}
+
+.timeline > li::before {
+  left: 0.375rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Keep the advancing tip on the viewport centre and light dots as it passes. */
+    html.js-motion .timeline::before {
+      animation: timeline-draw linear both;
+      animation-timeline: view(block 50% 50%);
+    }
+
+    html.js-motion .timeline > li::before {
+      animation: timeline-light var(--ease-out) both;
+      animation-timeline: view(block 46% 46%);
+    }
+  }
+}
+
+@keyframes timeline-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes timeline-light {
+  from {
+    background-color: var(--border);
+    box-shadow: none;
+  }
+  to {
+    background-color: var(--accent);
+    box-shadow:
+      0 0 0 5px var(--glow),
+      0 0 20px var(--accent);
+  }
+}

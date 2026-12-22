@@ -8,10 +8,11 @@ import type { Locale } from "@/site.config";
 export function Contact({ locale }: { locale: Locale }) {
   const { github, linkedin, cv } = getProfile(locale).links;
   const { sections, downloadCv, newTabLabel } = getDictionary(locale);
-  const size = new Intl.NumberFormat(locale, {
-    style: "unit",
-    unit: "kilobyte",
-  }).format(Math.ceil(cv.sizeBytes / 1000));
+  const size =
+    cv &&
+    new Intl.NumberFormat(locale, { style: "unit", unit: "kilobyte" }).format(
+      Math.ceil(cv.sizeBytes / 1000),
+    );
 
   return (
     <Section id="contact" title={sections.contact}>
@@ -30,10 +31,12 @@ export function Contact({ locale }: { locale: Locale }) {
         >
           LinkedIn
         </ExternalLink>
-        <LinkButton href={cv.href} download className="flex-wrap">
-          {downloadCv}
-          <span className="text-sm font-normal">(PDF, {size})</span>
-        </LinkButton>
+        {cv && (
+          <LinkButton href={cv.href} download className="flex-wrap">
+            {downloadCv}
+            <span className="text-sm font-normal">(PDF, {size})</span>
+          </LinkButton>
+        )}
       </div>
     </Section>
   );

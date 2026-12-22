@@ -1,0 +1,24 @@
+{
+  "slug": "app-launcher",
+  "title": {
+    "no": "App Launcher",
+    "en": "App Launcher"
+  },
+  "summary": {
+    "no": "Fullstack-løsning med Vue, Express og PostgreSQL, utviklet som bachelorprosjekt.",
+    "en": "A full-stack solution with Vue, Express and PostgreSQL, built as a bachelor project."
+  },
+  "year": 2025,
+  "role": {
+    "no": "Utvikler",
+    "en": "Developer"
+  },
+  "status": {
+    "no": "Bachelorprosjekt, karakter A",
+    "en": "Bachelor project, grade A"
+  },
+  "tags": ["Vue", "Express", "PostgreSQL"],
+  "links": {},
+  "featured": true,
+  "order": 1
+}
