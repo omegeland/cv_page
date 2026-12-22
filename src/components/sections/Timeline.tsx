@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/effects/Reveal";
 import { Card } from "@/components/ui/Card";
 import { Heading } from "@/components/ui/Heading";
 import { Text } from "@/components/ui/Text";
@@ -20,9 +21,14 @@ export function Timeline({ entries, locale }: TimelineProps) {
   const sorted = entries.toSorted((a, b) => b.start.localeCompare(a.start));
 
   return (
-    <ol className="grid gap-4">
+    <ol className="timeline relative grid grid-cols-1 gap-4">
       {sorted.map((entry, index) => (
-        <li key={index}>
+        <Reveal
+          as="li"
+          key={index}
+          stagger={index + 1}
+          className="relative pl-7 sm:pl-10"
+        >
           <Card className="grid grid-cols-1 gap-1.5 p-6 wrap-break-word sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-6">
             <Text
               size="meta"
@@ -47,7 +53,7 @@ export function Timeline({ entries, locale }: TimelineProps) {
               )}
             </div>
           </Card>
-        </li>
+        </Reveal>
       ))}
     </ol>
   );
