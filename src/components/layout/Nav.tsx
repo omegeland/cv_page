@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { cx } from "@/components/ui/cx";
 import { focusTarget } from "./helpers";
+import { observeNavSections } from "./NavActive";
 
 type NavProps = {
   items: { id: string; href: string; label: string }[];
@@ -16,12 +17,20 @@ export function Nav({ items, labels }: NavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [openPath, setOpenPath] = useState(pathname);
+  const [active, setActive] = useState<string>();
   const button = useRef<HTMLButtonElement>(null);
 
   if (openPath !== pathname) {
     setOpenPath(pathname);
     setOpen(false);
+    setActive(undefined);
   }
+
+  useEffect(() => {
+    if (items.some(({ href, id }) => href === `${pathname}#${id}`)) {
+      return observeNavSections(setActive);
+    }
+  }, [items, pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -68,13 +77,14 @@ export function Nav({ items, labels }: NavProps) {
             <li key={item.id}>
               <Link
                 href={item.href}
+                aria-current={active === item.id ? "location" : undefined}
                 className="block rounded-pill px-3 py-2 text-sm text-muted transition-colors hover:text-text"
                 onClick={() => {
                   setOpen(false);
                   focusTarget(item.id);
                 }}
               >
-                {item.label}
+                <span>{item.label}</span>
               </Link>
             </li>
           ))}
