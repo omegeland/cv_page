@@ -1,6 +1,22 @@
 [
   {
-    "category": "Eksempelkategori",
-    "items": ["TypeScript"]
+    "category": "Programmering",
+    "items": ["JavaScript", "TypeScript", "Python", "Java"]
+  },
+  {
+    "category": "Web",
+    "items": ["React", "Next.js", "Vue", "Node.js"]
+  },
+  {
+    "category": "Database",
+    "items": ["PostgreSQL", "MySQL"]
+  },
+  {
+    "category": "DevOps og verktøy",
+    "items": ["Git", "Docker", "Figma"]
+  },
+  {
+    "category": "Annet",
+    "items": ["Prosjektkoordinering", "Smidig samarbeid", "Kundekommunikasjon"]
   }
 ]

@@ -7,7 +7,9 @@ check runs before `pnpm build`. Fix the reported file and field, then rerun.
 
 The repository is public. Keep phone numbers, email addresses, home addresses
 and birth years out of the content. Review downloads and image metadata before
-publishing. The sample photo, CV PDFs and PDF sizes are placeholders until T12.
+publishing. Exception, decided by the owner on 2026-12-21: the CV PDF holds phone, address
+and birth year and is for local use only. It is excluded through
+`.git/info/exclude`; do not commit it to this repository without a new decision.
 Validation checks the data shape and that the photo, CV and cover files exist
 under `public/`. It does not check translation quality. Match the file name's
 case exactly: Windows ignores it, but CI and the host may not.

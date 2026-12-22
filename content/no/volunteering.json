@@ -1,9 +1,11 @@
 [
   {
-    "organisation": "Eksempelorganisasjon",
-    "role": "Eksempelverv",
-    "start": "2024",
-    "end": "2025",
-    "bullets": ["Eksempel på en oppgave."]
+    "organisation": "Abakurevyen",
+    "role": "Webutvikler og scene",
+    "start": "2026",
+    "end": "2027",
+    "bullets": [
+      "Bygger kulisser og rekvisitter, jobber på scenen under forestillinger og bidrar til utviklingen av en ny nettside med React og TypeScript."
+    ]
   }
 ]

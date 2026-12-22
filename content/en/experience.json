@@ -1,8 +1,29 @@
 [
   {
-    "organisation": "Example organisation",
-    "role": "Sample position",
-    "start": "2025-08",
-    "bullets": ["Example responsibility."]
+    "organisation": "Consto AS",
+    "role": "Student engineer",
+    "start": "2026-06",
+    "end": "2026-07",
+    "bullets": [
+      "Contributed to a range of practical tasks on a construction project."
+    ]
+  },
+  {
+    "organisation": "Mekk Midtun",
+    "role": "Shop assistant",
+    "start": "2023-10",
+    "end": "2025-07",
+    "bullets": [
+      "Had independent responsibility for daily shop operations, customer service and varied tasks in a busy environment."
+    ]
+  },
+  {
+    "organisation": "Unik VVS",
+    "role": "Shop assistant",
+    "start": "2021-12",
+    "end": "2023-10",
+    "bullets": [
+      "Worked with colleagues to run the shop efficiently and advised customers on bathroom products and accessories."
+    ]
   }
 ]

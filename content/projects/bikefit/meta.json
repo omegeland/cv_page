@@ -1,0 +1,26 @@
+{
+  "slug": "bikefit",
+  "title": {
+    "no": "BikeFit",
+    "en": "BikeFit"
+  },
+  "summary": {
+    "no": "Deep learning-modeller for prediksjon av leddpunkter, med webapplikasjon.",
+    "en": "Deep learning models that predict joint positions, with a web app."
+  },
+  "year": 2025,
+  "role": {
+    "no": "Utvikler",
+    "en": "Developer"
+  },
+  "status": {
+    "no": "Deep learning-prosjekt, karakter A",
+    "en": "Deep learning project, grade A"
+  },
+  "tags": ["Deep learning", "TensorFlow.js", "Next.js"],
+  "links": {
+    "repo": "https://github.com/williamsaether/BikeFit"
+  },
+  "featured": true,
+  "order": 2
+}

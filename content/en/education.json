@@ -1,9 +1,16 @@
 [
   {
-    "organisation": "Example school",
-    "degree": "Sample degree",
-    "start": "2022",
+    "organisation": "NTNU",
+    "degree": "MSc in Computer Science",
+    "start": "2025-08",
+    "end": "2027-06",
+    "bullets": []
+  },
+  {
+    "organisation": "Western Norway University of Applied Sciences (HVL)",
+    "degree": "BSc in Computer Engineering",
+    "start": "2022-08",
     "end": "2025-06",
-    "bullets": ["Sample course."]
+    "bullets": []
   }
 ]

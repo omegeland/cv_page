@@ -102,8 +102,8 @@ test("reports the file and missing field", () => {
 });
 
 test.each([
-  "images/placeholder.webp",
-  "cv/placeholder-en.pdf",
+  getProfile("no").photo.src.slice(1),
+  getProfile("en").links.cv.href.slice(1),
   "images/sample.webp",
 ])("requires the referenced file public/%s", (file) => {
   const { publicDir, validateContent } = fixture();

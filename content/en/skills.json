@@ -1,6 +1,26 @@
 [
   {
-    "category": "Sample category",
-    "items": ["TypeScript"]
+    "category": "Programming",
+    "items": ["JavaScript", "TypeScript", "Python", "Java"]
+  },
+  {
+    "category": "Web",
+    "items": ["React", "Next.js", "Vue", "Node.js"]
+  },
+  {
+    "category": "Databases",
+    "items": ["PostgreSQL", "MySQL"]
+  },
+  {
+    "category": "DevOps and tools",
+    "items": ["Git", "Docker", "Figma"]
+  },
+  {
+    "category": "Other",
+    "items": [
+      "Project coordination",
+      "Agile collaboration",
+      "Customer communication"
+    ]
   }
 ]
