@@ -58,6 +58,12 @@ describe("ui primitives", () => {
     expect(html).toContain('href="/en/projects"');
   });
 
+  it("marks every card for pointer effects", () => {
+    expect(render(<Card interactive />)).toMatch(
+      /^<div data-spotlight="" class="card /,
+    );
+  });
+
   it("lifts only interactive cards", () => {
     expect(render(<Card />)).not.toContain("translate");
     expect(render(<Card interactive />)).toContain(

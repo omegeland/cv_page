@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { swapLocale, themeScript } from "./helpers";
 
+const classes: string[] = [];
+
 function run(stored: string | null | Error) {
-  const root = { dataset: { theme: "dark" } };
+  const root = {
+    dataset: { theme: "dark" },
+    classList: { add: (name: string) => classes.push(name) },
+  };
   const storage = {
     getItem() {
       if (stored instanceof Error) throw stored;
@@ -23,6 +28,12 @@ describe("themeScript", () => {
     expect(run("purple")).toBe("dark");
     expect(run(null)).toBe("dark");
     expect(run(new Error("storage blocked"))).toBe("dark");
+  });
+
+  it("flags JS before paint, even when storage is blocked", () => {
+    classes.length = 0;
+    run(new Error("storage blocked"));
+    expect(classes).toEqual(["js-motion"]);
   });
 });
 

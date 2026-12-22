@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* One file per motion owner (docs/design/motion.md), so tasks never collide. */
+@import "./effects/hero.css";
+@import "./effects/spotlight.css";
+@import "./effects/skills.css";
+@import "./effects/scroll.css";
+@import "./effects/projects.css";
+@import "./effects/palette.css";
+
 /*
  * Design tokens (docs/design/tokens.md). Frozen: change them only in a
  * dedicated PR. This is the only file that may contain raw colour values.
@@ -35,6 +43,15 @@
 :root {
   --focus-ring: 2px solid var(--accent);
   --focus-offset: 3px;
+
+  /* Motion tokens (docs/design/motion.md). */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-slow: 600ms;
+  --reveal-distance: 16px;
+  --stagger: 70ms;
 }
 
 @theme inline {
@@ -141,4 +158,45 @@
   background-image:
     linear-gradient(135deg, var(--glow), transparent),
     repeating-linear-gradient(45deg, var(--border) 0 1px, transparent 1px 14px);
+}
+
+/*
+ * Scroll reveal (<Reveal>). Visible by default: it starts hidden only when
+ * the before-paint script added html.js-motion and motion is allowed, so no JS
+ * or reduced motion shows the finished page. Uses `translate`, not `transform`,
+ * so effects that set `transform` on the same element do not clash.
+ */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-distance);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      /* --reveal-i staggers siblings by shifting where their range starts. */
+      animation-range: entry calc(var(--reveal-i, 0) * 6%) entry
+        calc(45% + var(--reveal-i, 0) * 6%);
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    html.js-motion .reveal {
+      transition:
+        opacity var(--dur-slow) var(--ease-out),
+        translate var(--dur-slow) var(--ease-out);
+      transition-delay: calc(
+        var(--reveal-i, 0) * var(--stagger) + var(--reveal-delay, 0ms)
+      );
+    }
+
+    html.js-motion .reveal:not([data-in]) {
+      opacity: 0;
+      translate: 0 var(--reveal-distance);
+    }
+  }
 }

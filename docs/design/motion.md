@@ -76,6 +76,12 @@ The before-paint script (`themeScript`) adds the class `js-motion` to `<html>`. 
 - Otherwise: a tiny IntersectionObserver in the same client component sets `data-in` once; CSS transitions opacity and transform.
 - Unsupported, JS off, or reduced motion: visible, unmoved.
 
+## Hooks for effects
+
+- `Card` renders `class="card"` and `data-spotlight=""`. Style or select them from your own effect CSS; do not edit `Card.tsx` for looks.
+- `PointerEffects` (M3) sets `--mx` and `--my` (pixels) on `<html>` (relative to the viewport) and on the `[data-spotlight]` card under the pointer (relative to that card). Spotlight CSS reads them with a fallback, for example `var(--mx, 50%)`.
+- Reveal: wrap content in `<Reveal as="li" stagger={i}>`. `stagger` is capped at 8.
+
 ## JS budget
 
 No animation library. All new client JS for the whole upgrade stays under about 15 KB gzipped (check with the build's chunk sizes). Prefer CSS; keep client islands small and server components the default. `simple-icons` paths are imported on the server and rendered as inline SVG, so they add no client JS.

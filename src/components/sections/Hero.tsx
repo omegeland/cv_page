@@ -1,3 +1,4 @@
+import { HeroBackdrop } from "@/components/effects/HeroBackdrop";
 import { LinkButton } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
 import { Text } from "@/components/ui/Text";
@@ -15,6 +16,7 @@ export function Hero({ locale }: { locale: Locale }) {
       aria-labelledby="hero-heading"
       className="animate-enter pt-28 pb-22 text-center"
     >
+      <HeroBackdrop />
       {/* A long single-word name must not widen a 320px screen. */}
       <Heading level={1} id="hero-heading" className="mb-4 wrap-break-word">
         {profile.name} <br />

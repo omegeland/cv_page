@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { CommandPalette } from "@/components/effects/CommandPalette";
+import { PointerEffects } from "@/components/effects/PointerEffects";
+import { ScrollProgress } from "@/components/effects/ScrollProgress";
 import type { Locale } from "@/site.config";
 import { fontVariables } from "@/styles/fonts";
 import { themeScript } from "./helpers";
@@ -23,7 +26,12 @@ export function Document({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="flex min-h-dvh flex-col">{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        {children}
+        <PointerEffects />
+        <ScrollProgress />
+        <CommandPalette locale={lang} />
+      </body>
     </html>
   );
 }

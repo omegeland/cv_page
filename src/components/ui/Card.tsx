@@ -10,8 +10,9 @@ type CardProps = ComponentProps<"div"> & {
 export function Card({ interactive, className, ...props }: CardProps) {
   return (
     <div
+      data-spotlight=""
       className={cx(
-        "overflow-hidden rounded-card border border-border bg-surface",
+        "card overflow-hidden rounded-card border border-border bg-surface",
         interactive &&
           "transition-[translate,box-shadow] duration-base ease-out hover:shadow-card-hover motion-safe:hover:-translate-y-1",
         className,

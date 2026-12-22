@@ -1,3 +1,4 @@
+import { SkillIcon } from "@/components/effects/SkillIcon";
 import { Card } from "@/components/ui/Card";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
@@ -24,6 +25,7 @@ export function Skills({ locale }: { locale: Locale }) {
             >
               {items.map((item) => (
                 <li key={item}>
+                  <SkillIcon name={item} />
                   <Tag>{item}</Tag>
                 </li>
               ))}
