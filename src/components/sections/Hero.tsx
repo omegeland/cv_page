@@ -43,11 +43,13 @@ export function Hero({ locale }: { locale: Locale }) {
         style={{ "--i": 3 } as CSSProperties}
       >
         {/* next/link adds BASE_PATH. */}
-        <Magnetic>
-          <LinkButton href={profile.links.cv.href} download>
-            {dictionary.downloadCv}
-          </LinkButton>
-        </Magnetic>
+        {profile.links.cv && (
+          <Magnetic>
+            <LinkButton href={profile.links.cv.href} download>
+              {dictionary.downloadCv}
+            </LinkButton>
+          </Magnetic>
+        )}
         <Magnetic>
           <HeroProjectsLink label={dictionary.viewProjects} />
         </Magnetic>

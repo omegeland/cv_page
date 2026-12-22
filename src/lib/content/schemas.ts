@@ -23,10 +23,13 @@ export const profileSchema = z.strictObject({
   links: z.strictObject({
     github: httpsUrl,
     linkedin: httpsUrl,
-    cv: z.strictObject({
-      href: assetPath.regex(/\.pdf$/i),
-      sizeBytes: z.int().positive(),
-    }),
+    // Optional: the CV PDF holds private details, so it is added only once sanitised.
+    cv: z
+      .strictObject({
+        href: assetPath.regex(/\.pdf$/i),
+        sizeBytes: z.int().positive(),
+      })
+      .optional(),
   }),
 });
 

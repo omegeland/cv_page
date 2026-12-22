@@ -58,15 +58,19 @@ export function getPaletteActions(locale: Locale): PaletteAction[] {
       external: true,
       keywords: ["network", "profile", "nettverk", "profil"],
     },
-    {
-      id: "cv",
-      kind: "link",
-      group: labels.links,
-      label: t.downloadCv,
-      href: (process.env.BASE_PATH ?? "") + cv.href,
-      external: true,
-      keywords: ["cv", "resume", "pdf", "download", "last ned"],
-    },
+    ...(cv
+      ? [
+          {
+            id: "cv",
+            kind: "link",
+            group: labels.links,
+            label: t.downloadCv,
+            href: (process.env.BASE_PATH ?? "") + cv.href,
+            external: true,
+            keywords: ["cv", "resume", "pdf", "download", "last ned"],
+          } satisfies PaletteAction,
+        ]
+      : []),
     {
       id: "language",
       kind: "link",

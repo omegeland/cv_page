@@ -21,13 +21,18 @@ describe.each(locales)("Hero (%s)", (locale) => {
     expect(html).toContain(escaped(profile.tagline));
   });
 
-  it("offers the CV download first, then the projects anchor", () => {
+  it("offers the CV download first when there is one, then the projects anchor", () => {
+    const { cv } = profile.links;
     const links = html.match(/<a [^>]*>.*?<\/a>/g) ?? [];
-    expect(links).toHaveLength(2);
-    expect(links[0]).toContain('download=""');
-    expect(links[0]).toContain(`href="${profile.links.cv.href}"`);
-    expect(links[0]).toContain(escaped(dictionary.downloadCv));
-    expect(links[1]).toContain('href="#projects"');
-    expect(links[1]).toContain(escaped(dictionary.viewProjects));
+    expect(links).toHaveLength(cv ? 2 : 1);
+    if (cv) {
+      expect(links[0]).toContain('download=""');
+      expect(links[0]).toContain(`href="${cv.href}"`);
+      expect(links[0]).toContain(escaped(dictionary.downloadCv));
+    } else {
+      expect(html).not.toContain('download=""');
+    }
+    expect(links.at(-1)).toContain('href="#projects"');
+    expect(links.at(-1)).toContain(escaped(dictionary.viewProjects));
   });
 });

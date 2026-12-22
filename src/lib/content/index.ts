@@ -123,7 +123,7 @@ export function createContentLoader(root: string) {
       const { photo, links } = documents.profile.load(locale);
       const profile = join(dir, documents.profile.file);
       checkAsset(profile, photo.src);
-      checkAsset(profile, links.cv.href);
+      if (links.cv) checkAsset(profile, links.cv.href);
     }
     for (const slug of projectSlugs()) {
       checkFiles(projectPath(slug), [

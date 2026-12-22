@@ -64,13 +64,17 @@ describe.each(locales)("palette actions for %s", (locale) => {
       ).toMatchObject([
         { kind: "link", label: "GitHub", href: github, external: true },
         { kind: "link", label: "LinkedIn", href: linkedin, external: true },
-        {
-          kind: "link",
-          label: t.downloadCv,
-          href: (basePath ?? "") + cv.href,
-          external: true,
-          keywords: expect.arrayContaining(["cv", "resume"]),
-        },
+        ...(cv
+          ? [
+              {
+                kind: "link",
+                label: t.downloadCv,
+                href: (basePath ?? "") + cv.href,
+                external: true,
+                keywords: expect.arrayContaining(["cv", "resume"]),
+              },
+            ]
+          : []),
       ]);
       for (const action of actions) {
         if (action.kind === "link" && !action.external) {
