@@ -1,4 +1,10 @@
-// TODO(M2): ambient aurora behind the hero, CSS only (styles in src/styles/effects/hero.css).
+// Ambient aurora behind the hero. Pure CSS, see src/styles/effects/hero.css.
 export function HeroBackdrop() {
-  return null;
+  return (
+    <div aria-hidden="true" className="hero-aurora">
+      <span />
+      <span />
+      <span />
+    </div>
+  );
 }
